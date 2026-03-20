@@ -1,0 +1,13 @@
+opencv-python>=4.10.0
+mediapipe>=0.10.11
+numpy>=2.0.0
+scipy>=1.13.0
+streamlit>=1.40.0
+plotly>=6.0.0
+qrcode>=8.0.0
+Pillow>=10.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+websockets>=14.0
+python-multipart>=0.0.20
+pydantic>=2.10.0
