@@ -1,3 +1,5 @@
+"use client";
+
 import { Video, X } from 'lucide-react';
 
 interface CameraFeedProps {
@@ -32,15 +34,22 @@ export function CameraFeed({
   // IDLE STATE
   if (!isRunning) {
     return (
-      <div className="cyber-card p-8 flex flex-col items-center justify-center min-h-[300px]">
-        <div className="text-6xl mb-4">💓</div>
+      <div className="cyber-card p-8 flex flex-col items-center justify-center min-h-[300px] relative overflow-hidden">
+        {/* Pulse rings animation */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="w-32 h-32 border-2 border-primary/20 rounded-full pulse-ring" />
+          <div className="w-32 h-32 border-2 border-primary/20 rounded-full pulse-ring" style={{ animationDelay: '0.5s' }} />
+          <div className="w-32 h-32 border-2 border-primary/20 rounded-full pulse-ring" style={{ animationDelay: '1s' }} />
+        </div>
+
+        <div className="text-6xl mb-4 heartbeat">💓</div>
         <h2 className="text-2xl font-bold gradient-text mb-2">NovaPulse</h2>
         <p className="text-muted text-sm mb-6">Contactless Vitals Monitoring</p>
         
-        <div className="flex gap-4">
+        <div className="flex gap-4 relative z-10">
           <button
             onClick={onStartWebcam}
-            className="flex items-center gap-2 bg-primary hover:bg-primary-glow px-6 py-3 rounded-lg transition-colors text-white font-medium"
+            className="flex items-center gap-2 bg-primary hover:bg-primary-glow px-6 py-3 rounded-lg transition-all hover:glow-teal text-white font-medium"
           >
             <Video className="w-5 h-5" />
             Start Webcam
@@ -64,7 +73,7 @@ export function CameraFeed({
       {/* Stop button */}
       <button
         onClick={onStop}
-        className="absolute top-3 right-3 z-10 w-8 h-8 bg-red-tier/80 hover:bg-red-tier rounded-full flex items-center justify-center transition-colors"
+        className="absolute top-3 right-3 z-10 w-8 h-8 bg-red-tier/80 hover:bg-red-tier rounded-full flex items-center justify-center transition-colors hover:glow-red"
       >
         <X className="w-4 h-4 text-white" />
       </button>
@@ -83,17 +92,9 @@ export function CameraFeed({
 
       {/* Synthetic mode display */}
       {isSynthetic ? (
-        <div className="relative w-full h-[300px] bg-[#0A1628] overflow-hidden">
+        <div className="relative w-full h-[300px] bg-[#0A1628] overflow-hidden cyber-bg">
           {/* Animated scan line */}
-          <div className="absolute inset-0">
-            <div
-              className="absolute left-0 w-full h-1 bg-gradient-to-b from-transparent via-primary/50 to-transparent"
-              style={{
-                animation: 'scan-line 2s linear infinite',
-                top: '0%',
-              }}
-            />
-          </div>
+          <div className="scan-line" />
           
           {/* Grid pattern */}
           <div className="absolute inset-0 opacity-20">
@@ -110,19 +111,22 @@ export function CameraFeed({
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center">
               <div className="text-4xl mb-2">🧪</div>
-              <div className="text-primary font-mono text-lg">SYNTHETIC FEED ACTIVE</div>
+              <div className="text-primary font-mono text-lg heartbeat">SYNTHETIC FEED ACTIVE</div>
               <div className="text-muted text-sm mt-2">Generating simulated PPG signal</div>
             </div>
           </div>
           
-          {/* Face detection brackets */}
+          {/* Cyber corner brackets - face detected */}
           {faceDetected && (
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-32">
-              {/* Corner brackets */}
-              <div className="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-green-tier" />
-              <div className="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-green-tier" />
-              <div className="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-green-tier" />
-              <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-green-tier" />
+              {/* Top-left */}
+              <div className="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-primary" />
+              {/* Top-right */}
+              <div className="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-primary" />
+              {/* Bottom-left */}
+              <div className="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-primary" />
+              {/* Bottom-right */}
+              <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-primary" />
             </div>
           )}
           
@@ -136,8 +140,8 @@ export function CameraFeed({
           )}
         </div>
       ) : (
-        /* Webcam mode - placeholder (actual video would be shown here) */
-        <div className="relative w-full h-[300px] bg-[#0A1628]">
+        /* Webcam mode */
+        <div className="relative w-full h-[300px] bg-[#0A1628] cyber-bg">
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center">
               <Video className="w-12 h-12 text-muted mx-auto mb-2" />
@@ -145,7 +149,7 @@ export function CameraFeed({
             </div>
           </div>
           
-          {/* Face detection brackets */}
+          {/* Cyber corner brackets - face detected */}
           {faceDetected && (
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-32">
               <div className="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-green-tier" />
@@ -154,6 +158,9 @@ export function CameraFeed({
               <div className="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-green-tier" />
             </div>
           )}
+          
+          {/* Face scan animation when running */}
+          {isRunning && <div className="scan-line" />}
           
           {!faceDetected && (
             <div className="absolute inset-0 bg-yellow-tier/10 flex items-center justify-center">

@@ -17,7 +17,109 @@ body {
   color: var(--text);
 }
 
-/* Custom scrollbar */
+/* ===========================================
+   CYBER GRID BACKGROUND
+   =========================================== */
+.cyber-bg {
+  background-image: 
+    linear-gradient(rgba(13,148,136,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,148,136,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===========================================
+   SCAN LINE ANIMATION
+   =========================================== */
+@keyframes scan {
+  0% {
+    top: 0%;
+    opacity: 0.8;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.scan-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0D9488, transparent);
+  animation: scan 3s linear infinite;
+}
+
+/* ===========================================
+   HEARTBEAT ANIMATION
+   =========================================== */
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  14%  { transform: scale(1.15); }
+  28%  { transform: scale(1); }
+  42%  { transform: scale(1.08); }
+  70%  { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.heartbeat {
+  animation: heartbeat 1s ease-in-out infinite;
+}
+
+/* ===========================================
+   NUMBER COUNTER ANIMATION
+   =========================================== */
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.count-animate {
+  animation: countUp 0.3s ease-out;
+}
+
+/* ===========================================
+   GLOW EFFECTS
+   =========================================== */
+.glow-teal {
+  box-shadow: 0 0 20px rgba(13,148,136,0.4);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(16,185,129,0.4);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(245,158,11,0.4);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(239,68,68,0.4);
+}
+
+/* ===========================================
+   LOADING SKELETON
+   =========================================== */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #0F1E35 25%, #1E3A5F 50%, #0F1E35 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* ===========================================
+   CUSTOM SCROLLBAR
+   =========================================== */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -36,7 +138,9 @@ body {
   background: var(--primary);
 }
 
-/* Cyber card component */
+/* ===========================================
+   CYBER CARD COMPONENT
+   =========================================== */
 .cyber-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -44,46 +148,119 @@ body {
   backdrop-filter: blur(10px);
 }
 
-/* Glow effect */
-.glow-teal {
-  box-shadow: 0 0 20px rgba(13, 148, 136, 0.3);
+/* ===========================================
+   PAGE ENTRY ANIMATIONS
+   =========================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.glow-teal-strong {
-  box-shadow: 0 0 40px rgba(13, 148, 136, 0.6);
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
 }
 
-/* Scan overlay effect */
-.scan-overlay {
-  position: relative;
+.fade-in-delay-1 { animation-delay: 0.1s; }
+.fade-in-delay-2 { animation-delay: 0.2s; }
+.fade-in-delay-3 { animation-delay: 0.3s; }
+.fade-in-delay-4 { animation-delay: 0.4s; }
+.fade-in-delay-5 { animation-delay: 0.5s; }
+
+/* ===========================================
+   CONNECTION STATUS EFFECTS
+   =========================================== */
+@keyframes connectedPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(13,148,136,0.7); }
+  70%  { box-shadow: 0 0 0 10px rgba(13,148,136,0); }
+  100% { box-shadow: 0 0 0 0 rgba(13,148,136,0); }
+}
+
+.connected-flash {
+  animation: connectedPulse 0.5s ease-out;
+}
+
+/* ===========================================
+   FIRST READING CELEBRATION
+   =========================================== */
+@keyframes celebration {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.05); box-shadow: 0 0 30px rgba(13,148,136,0.6); }
+  100% { transform: scale(1); }
+}
+
+.celebration-flash {
+  animation: celebration 0.6s ease-out;
+}
+
+/* ===========================================
+   PULSE RINGS FOR IDLE STATE
+   =========================================== */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ===========================================
+   GRADIENT TEXT
+   =========================================== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===========================================
+   TIER COLORS
+   =========================================== */
+.tier-green {
+  color: #10B981;
+}
+
+.tier-yellow {
+  color: #F59E0B;
+}
+
+.tier-red {
+  color: #EF4444;
+}
+
+/* ===========================================
+   PROGRESS BAR STYLING
+   =========================================== */
+.progress-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
   overflow: hidden;
 }
 
-.scan-overlay::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(13, 148, 136, 0.5),
-    transparent
-  );
-  animation: scan-line 3s linear infinite;
-  pointer-events: none;
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
 }
 
-/* Metric value styling */
-.metric-value {
-  font-size: 3rem;
-  font-weight: 800;
-  font-family: "Courier New", monospace;
-  letter-spacing: -0.05em;
-}
-
-/* Status dot animation */
+/* ===========================================
+   STATUS DOT ANIMATION
+   =========================================== */
 .status-dot {
   width: 8px;
   height: 8px;
@@ -102,37 +279,12 @@ body {
   }
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-glow) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Tier colors */
-.tier-green {
-  color: #10B981;
-}
-
-.tier-yellow {
-  color: #F59E0B;
-}
-
-.tier-red {
-  color: #EF4444;
-}
-
-/* Progress bar styling */
-.progress-bar {
-  height: 8px;
-  background: var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 0.3s ease;
+/* ===========================================
+   METRIC VALUE STYLING
+   =========================================== */
+.metric-value {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: "Courier New", monospace;
+  letter-spacing: -0.05em;
 }
